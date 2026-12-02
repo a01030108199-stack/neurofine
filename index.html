@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroFine Akram Saad | معرض الأنظمة المالية وتحليل البيانات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at 15% 15%, #162447 0%, #0a1020 55%, #060913 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 28px 18px 50px;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      padding: 26px 16px 34px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 70%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .brand-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin-top: 26px;
+    }
+    .card {
+      background: rgba(17, 25, 45, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 24px 55px rgba(14, 165, 233, 0.2);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+    .icon-fleet { background: linear-gradient(135deg, #0ea5e9, #10b981); }
+    .icon-audit { background: linear-gradient(135deg, #6366f1, #0ea5e9); }
+    .card-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: 0.3px;
+    }
+    .card h2 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-fleet {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+    .btn-audit {
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .footer-note {
+      margin-top: 34px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+    }
+    .footer-note strong { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="pill">⚡ تجربة حية ومفتوحة — Live Interactive Demos</div>
+      <h1>منصة NeuroFine للأنظمة المالية وتحليل البيانات</h1>
+      <p class="hero-sub">
+        جرّب بنفسك أحدث الحلول الرقمية التي تجمع بين المحاسبة الاحترافية، تحليل البيانات، والذكاء الاصطناعي — تفاعلية بالكامل وتعمل على الموبايل والكمبيوتر مع خصوصية 100% لبياناتك.
+      </p>
+      <div class="brand-bar">
+        <span>NeuroFine Akram Saad</span>
+        <span>•</span>
+        <span>أكرم سعد — محلل بيانات مالية | ماجستير المحاسبة</span>
+      </div>
+    </header>
+
+    <main class="cards">
+      <article class="card">
+        <div class="card-head">
+          <div class="card-icon icon-audit">🧠</div>
+          <div>
+            <div class="card-tag">المراجعة الجنائية والذكاء الإحصائي</div>
+            <h2>NeuroFine Audit AI</h2>
+          </div>
+        </div>
+        <p>كاشف التلاعب والانحرافات المالية الذكي: ارفع ملف إكسيل (CSV) أو جرّب بيانات الشركة الجاهزة واكتشف التلاعب خلال ثانية واحدة.</p>
+        <ul class="features">
+          <li>📊 اختبار قانون بنفورد الإحصائي (Benford's Law)</li>
+          <li>✂️ كشف تقسيم الفواتير والفواتير المكررة تلقائياً</li>
+          <li>📈 كشف الشذوذ الإحصائي (Z-Score) وقيود العطلات</li>
+          <li>🖨️ طباعة تقرير مراجعة جنائية A4 + تصدير Excel</li>
+        </ul>
+        <a class="btn btn-audit" href="audit/index.html">🚀 جرّب كاشف التلاعب المالي الآن</a>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="card-icon icon-fleet">🚛</div>
+          <div>
+            <div class="card-tag">إدارة الأساطيل والمحاسبة اللوجستية</div>
+            <h2>NeuroFine Fleet</h2>
+          </div>
+        </div>
+        <p>نظام إدارة النقليات والأسطول الشامل لشركات النقل والمقاولات والتوريدات — بربط كامل بين ميزان البسكول وربحية كل سيارة.</p>
+        <ul class="features">
+          <li>⚖️ حاسبة ميزان البسكول وخصم العجز الزائد تلقائياً</li>
+          <li>🏆 تحليل صافي ربح وخسارة كل سيارة (Vehicle P&amp;L)</li>
+          <li>⛽ كشف تسريب وهدر السولار وتنبيهات انتهاء الرخص</li>
+          <li>📥 طباعة بوالص وكشوف حساب A4 + تصدير Power BI</li>
+        </ul>
+        <a class="btn btn-fleet" href="fleet/index.html">🚀 جرّب نظام النقليات والأسطول الآن</a>
+      </article>
+    </main>
+
+    <footer class="footer-note">
+      جميع الأنظمة تفاعلية للتجربة الحية — البيانات تُعالج محلياً داخل متصفحك بأمان تام 🔒<br/>
+      تطوير وتصميم: <strong>NeuroFine Akram Saad</strong> | محلل بيانات مالية — ماجستير المحاسبة
+    </footer>
+  </div>
+</body>
+</html>

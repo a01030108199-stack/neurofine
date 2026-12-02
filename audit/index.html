@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroFine Audit AI | كاشف التلاعب والانحرافات المالية الذكي — أكرم سعد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 42 42" width="40" height="40" fill="none">
+            <rect width="42" height="42" rx="12" fill="url(#nfAuditGrad)" />
+            <circle cx="21" cy="21" r="10.5" stroke="#fff" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <path d="M15 22L19 26L28 16" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="28" cy="16" r="2.2" fill="#34d399"/>
+            <defs>
+              <linearGradient id="nfAuditGrad" x1="0" y1="0" x2="42" y2="42">
+                <stop stop-color="#6366f1"/>
+                <stop offset="0.55" stop-color="#0ea5e9"/>
+                <stop offset="1" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">NeuroFine Audit AI</div>
+          <div class="brand-sub">المراجعة الجنائية والذكاء المالي</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="القائمة الرئيسية">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🧠</span>
+          <span>لوحة المخاطر والذكاء</span>
+        </button>
+        <button class="nav-item" data-view="redflags">
+          <span class="nav-icon">🚩</span>
+          <span>الرايات الحمراء والتحقيق</span>
+          <span class="nav-badge" id="redFlagsBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="benford">
+          <span class="nav-icon">📊</span>
+          <span>مختبر قانون بنفورد</span>
+        </button>
+        <button class="nav-item" data-view="upload">
+          <span class="nav-icon">📂</span>
+          <span>فحص ملف إكسيل جديد</span>
+        </button>
+        <button class="nav-item" data-view="transactions">
+          <span class="nav-icon">📑</span>
+          <span>الدفاتر المفحوصة بالكامل</span>
+        </button>
+      </nav>
+
+      <div class="privacy-pill">
+        <span>🔒</span>
+        <span>فحص محلي آمن 100% — بياناتك لا تغادر جهازك</span>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="author-card">
+          <div class="author-badge">NeuroFine • Akram Saad</div>
+          <div class="author-title">أكرم سعد</div>
+          <div class="author-role">محلل بيانات مالية | ماجستير المحاسبة</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn mobile-menu-btn" id="menuToggleBtn" title="القائمة">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">لوحة المخاطر والمراجعة الجنائية</h1>
+            <p class="page-subtitle" id="pageSubtitle">فحص فوري لـ 6 مؤشرات تلاعب وانحرافات مالية باستخدام الذكاء الإحصائي</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="currency-switch" title="تبديل العملة للعرض">
+            <button class="curr-btn active" data-curr="EGP">ج.م</button>
+            <button class="curr-btn" data-curr="SAR">ر.س</button>
+          </div>
+          <button class="icon-btn" id="themeToggleBtn" title="تبديل الوضع النهاري / الليلي">🌙</button>
+          <button class="btn btn-secondary" id="exportFlagsBtn">📥 تصدير المخالفات</button>
+          <button class="btn btn-primary" id="printReportBtn">🖨️ تقرير المراجعة A4</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent"></main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">نافذة</h3>
+        <button class="modal-close" id="modalCloseBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <section id="printArea" class="print-only"></section>
+
+  <script src="js/demo-audit-data.js"></script>
+  <script src="js/audit-engine.js"></script>
+  <script src="js/audit-charts.js"></script>
+  <script src="js/audit-io.js"></script>
+  <script src="js/audit-app.js"></script>
+</body>
+</html>

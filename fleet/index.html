@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroFine Fleet | نظام إدارة الأسطول والنقليات — أكرم سعد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect width="40" height="40" rx="11" fill="url(#nfGrad)" />
+            <path d="M9 26L15.5 14L22 22L27.5 13L31 26" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="15.5" cy="14" r="2.2" fill="#fbbf24"/>
+            <circle cx="27.5" cy="13" r="2.2" fill="#34d399"/>
+            <defs>
+              <linearGradient id="nfGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop stop-color="#0ea5e9"/>
+                <stop offset="1" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">NeuroFine Fleet</div>
+          <div class="brand-sub">إدارة النقليات والمحاسبة</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="القائمة الرئيسية">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>لوحة التحكم التنفيذية</span>
+        </button>
+        <button class="nav-item" data-view="trips">
+          <span class="nav-icon">🚛</span>
+          <span>الرحلات وميزان البسكول</span>
+        </button>
+        <button class="nav-item" data-view="fleet">
+          <span class="nav-icon">🛣️</span>
+          <span>الأسطول وربحية السيارات</span>
+        </button>
+        <button class="nav-item" data-view="fuel">
+          <span class="nav-icon">⛽</span>
+          <span>السولار والصيانة والهدر</span>
+          <span class="nav-badge" id="fuelAnomalyBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="accounts">
+          <span class="nav-icon">💼</span>
+          <span>الحسابات والمستخلصات</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon">📈</span>
+          <span>التقارير و Power BI</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="author-card">
+          <div class="author-badge">NeuroFine • Akram Saad</div>
+          <div class="author-title">أكرم سعد</div>
+          <div class="author-role">محلل بيانات مالية | ماجستير المحاسبة</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn mobile-menu-btn" id="menuToggleBtn" title="القائمة">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">لوحة التحكم التنفيذية</h1>
+            <p class="page-subtitle" id="pageSubtitle">متابعة فورية لربحية الأسطول، ميزان البسكول، وكفاءة السولار</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="currency-switch" title="تبديل العملة للعرض">
+            <button class="curr-btn active" data-curr="EGP">ج.م</button>
+            <button class="curr-btn" data-curr="SAR">ر.س</button>
+          </div>
+          <button class="icon-btn" id="alertsBtn" title="التنبيهات الحرجة">
+            🔔
+            <span class="bell-count" id="alertsCount">0</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="تبديل الوضع النهاري / الليلي">🌙</button>
+          <button class="btn btn-primary" id="quickAddTripBtn">+ رحلة جديدة</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Screen Content -->
+      <main class="content" id="mainContent">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">نافذة</h3>
+        <button class="modal-close" id="modalCloseBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Dedicated A4 Print Container -->
+  <section id="printArea" class="print-only"></section>
+
+  <!-- Application Scripts -->
+  <script src="js/demo-data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/export-print.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
