@@ -1309,9 +1309,21 @@
       themeBtn.textContent = isDark ? "🌙" : "☀️";
     });
 
+    function setSidebarOpen(open) {
+      document.getElementById("sidebar").classList.toggle("open", open);
+      const bd = document.getElementById("sidebarBackdrop");
+      if (bd) bd.classList.toggle("open", open);
+    }
+
     document.getElementById("menuToggleBtn").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
+      const isOpen = document.getElementById("sidebar").classList.contains("open");
+      setSidebarOpen(!isOpen);
     });
+    const sbClose = document.getElementById("sidebarCloseBtn");
+    if (sbClose) sbClose.addEventListener("click", () => setSidebarOpen(false));
+    const sbBd = document.getElementById("sidebarBackdrop");
+    if (sbBd) sbBd.addEventListener("click", () => setSidebarOpen(false));
+    document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => setSidebarOpen(false)));
 
     document.getElementById("alertsBtn").addEventListener("click", openAlertsModal);
     document.getElementById("quickAddTripBtn").addEventListener("click", openAddTripModal);
